@@ -1,0 +1,75 @@
+Ejercicio consultado:
+
+https://catedras.linti.unlp.edu.ar/pluginfile.php/155750/mod_resource/content/1/ejerciciossubnetting.pdf
+
+2. Su organización cuenta con la dirección de red 122.50.0.0. Indique:
+
+ En este caso como NO se indica de forma explícita el prefijo /n o la máscara se podría toma la de la clase, en este caso clase A: 255.0.0.0, 122.0.0.0/8, pero como el segundo octeto. esta seteado/configurado en .50 (122.50.0.0) podríamos indicarla como 122.50.0.0/16, o si se ajusta la máscara al máximo podríamos tener 122.50.0.0/15, aplicando CIDR en ambos casos. Podemos ver la que en este caso lo mejor sería verla como un /16. El enunciado de forma explícita indica que es una "dirección de red", por esto NO seria apropiado considerarla como 122.0.0.0/8 y sí como /16 o /15. /16 sería más adecuado.
+
+* ¿Es una dirección de red o de host?
+
+  Si tomamos 122.50.0.0 como parte de 122.0.0.0/8 sería de host. En cambio se la vemos como 122.50.0.0/16 sería de red. En el enunciado, de forma explícita, se indica "dirección de red"  por lo tanto creo que la mejor alternativa sería verla como 122.50.0.0/16, aunque como se indicó anteriormente 122.50.0.0/15 también sería válida.
+
+* Clase a la que pertenece y máscara de clase.
+
+  Sería de clase A, con default /8 = 255.0.0.0, pero al aplica CIDR, quedaría:
+  - 122.50.0.0/16  255.255.0.0 o
+  - 122.50.0.0/15  255.254.0.0
+  También se podrían considerar otras alternativas de subnetting como:
+  - 122.50.0.0/24, pero esta, por ejemplo no serviría para hacer 519 subredes, como se indica luego en el enunciado.
+
+* Cantidad de hosts posibles.
+
+  La cantidad de host posibles si no se hace subnetting y consideramos:
+  - 122.50.0.0/16  (2^16)-2 = 65536-2 = 65534. Los 16 bits son los menos significativos, que quedan de hacer 32-16=16
+  - 122.50.0.0/15  (2^17)-2 = 131072-2 = 131070. Los 17 bits son los menos significativos, que quedan de hacer 32-15=17
+  Los 2 que se restan son la dir. reservada para la red y la reservada para el broadcast.
+
+  Como se indicó anteriormente, creo que es preferible verla como 122.50.0.0/16, por lo tanto la respuesta sería: 65534 hists, si no se hace subnetting.  
+
+* Se necesitan crear 519 subredes. Indique:
+
+   Si se toma 122.50.0.0/16 quedan 16 bits para hacer subredes de los cuales solo podríamos usar 14 ya que la máscara más larga posible sería 255.255.255.252 o /30. La /31 RFC-3021 no la aplicamos en este caso. Entonces 519 subredes nos daría de los 14 bits 2^n ~ 519, en este caso 2^10 = 1024, ya que con 2^9 = 512 queda corta, 512 < 519. Por lo tanto se requieren 10bits además de los 16 más significativos que están en la /16.
+  
+* Máscara necesaria
+
+  16+10 = 26bits por lo tanto la long. del prefijo para cada subred sería /26 o la máscara de subred: 255.255.255.192 (11111111.11111111.11111111.11000000) donde tenemos 26bits en "1" y 6bits en "0" en binario. Los 16 son de la máscara de la red y los 10 de los bits que se toman de la parte de host para hacer subredes. La respuesta sería 255.255.255.192 o /26 en caso de indicar la long. del prefijo.
+
+* Cantidad de redes asignables
+
+  La cantidad de redes en este caso serían las que se pueden hacer con 10bits. 2^10=1024 sub-redes. La respuesta sería 1024 subredes. NO es necesario reservar la primera no la última subred.
+
+* Cantidad de hosts por subred
+
+  La cantidad de hosts por subred serían las que se pueden hacer con los 6bits que quedan en "0". 2^6=64. Y los asignables serían (2^6)-2 = 64-2 = 62. La respuesta sería 62 hosts.
+
+* Dirección de la subred 710
+
+  En este caso con los 10bits de la subred hay que combinarlos para hacer el valor 710. Por ejemplo:
+  La subred cero (0) sería:
+  - 122.50.0.0/26    =  122.50. [(00000000). (00)000000]
+  La subred uno (1):
+  - 122.50.0.64/26   =  122.50. [(00000000). (01)000000]
+  La subred dos (2):
+  - 122.50.0.128/26  =  122.50. [(00000000). (10)000000]
+  La subred tres (3)
+  - 122.50.0.192/26  =  122.50. [(00000000). (11)000000]
+  La subred cuatro (4)  
+  - 122.50.1.0/26    =  122.50. [(00000001). (00)000000]
+  La subred cinco (5)  
+  - 122.50.1.64/26   =  122.50. [(00000001). (01)000000]
+  ...
+  La subred  710
+  710 = (10110001 10) bin
+  177 = (10110001) bin
+  128 = (10000000) bin
+  - 122.50.177.128/26    =  122.50. (10110001). (10)000000
+  
+  La respuesta sería: 122.50.177.128/26
+
+* Dirección de broadcast de la subred 710.
+
+- La dirección de broadcast para 122.50.177.128/26 seria colocando a la dir. de red 6 "1" binarios en la parte menos significativa (de host)
+
+    122.50.177.191 = 122.50. [(10110001). (10)111111] 
+  La respuesta sería:  122.50.177.191

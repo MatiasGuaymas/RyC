@@ -1,0 +1,23 @@
+root@n7:# ip route add default via 163.10.9.193
+
+root@n1:# ip route add 163.10.9.32/27 via 163.10.9.137         
+root@n1:# ip route add 163.10.9.128/30 via 163.10.9.137 
+root@n1:# ip route add 163.10.9.0/27 via 163.10.9.133  
+
+root@n3:# ip route add 163.10.9.192/26 via 163.10.9.134                       
+root@n3:# ip route add 163.10.9.136/30 via 163.10.9.134       
+root@n3:# ip route add 163.10.9.32/27 via 163.10.9.129 
+
+root@n2:# ip route add 163.10.9.192/26 via 163.10.9.138                 
+root@n2:# ip route add 163.10.9.0/27 via 163.10.9.130  
+root@n2:# ip route add 163.10.9.132/30 via 163.10.9.130
+
+Testd desde n7:
+
+root@n7:# ping 163.10.9.2
+root@n7:# ping 163.10.9.34
+root@n7:# ping 163.10.9.194
+root@n7:# ping 163.10.9.130
+root@n7:# ping 163.10.9.129
+root@n7:# ping 163.10.9.133
+root@n7:# ping 163.10.9.137

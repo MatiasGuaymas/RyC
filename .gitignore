@@ -1,0 +1,20 @@
+# Material de otras personas: sirve de contexto, no se publica
+Repositorios/
+
+# Libros
+Bibliografia/
+
+# Base del plugin de estudio
+estudio/
+
+# Videos y audio de las clases (los enlaces van en Grabaciones/Enlaces.md)
+Grabaciones/**/*.mp4
+Grabaciones/**/*.mkv
+Grabaciones/**/*.webm
+Grabaciones/**/*.mov
+Grabaciones/**/*.m4a
+Grabaciones/**/*.mp3
+Grabaciones/**/*.wav
+
+# macOS
+.DS_Store
