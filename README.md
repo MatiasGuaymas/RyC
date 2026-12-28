@@ -1,5 +1,10 @@
 <h1 align="center"> Redes y Comunicaciones </h1>
 
+> [!CAUTION]
+> Las soluciones, explicaciones o guías compartidas en este repositorio son propuestas personales y no representan en ningún momento las opiniones oficiales, resoluciones ni contenidos aprobados por la cátedra de la materia.
+> 
+> Algunos ejercicios pueden contener **errores** o estar **desactualizados**. Se recomienda siempre consultar con un/a ayudante antes de tomarlos como correctos. 
+
 En este repositorio encontrarás todo el material de Redes y Comunicaciones de la Facultad de Informática de la UNLP: teorías, prácticas, modelos de parciales, finales y los enlaces a las clases grabadas.
 
 Espero que les sea de ayuda, y muchos éxitos. 😀
