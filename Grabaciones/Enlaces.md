@@ -2,6 +2,8 @@
 
 Videos y clases grabadas de la cátedra. Acá van solo los enlaces: los videos no se guardan en el repositorio.
 
+Las clases teóricas completas de 2022 están en [Clases 2022.md](Clases%202022.md).
+
 ## Videos por tema
 
 Son del [canal de YouTube de Andrés Barbieri](https://www.youtube.com/@andresbarbieri/videos), docente de la cátedra: 160 videos cortos, 19 h 29 min en total. Están agrupados por capa, en el orden de las teorías. La columna «Curso» dice si la lista figura en la sección «Links y videos» de la página del curso (2026) o si solo está en el canal.
